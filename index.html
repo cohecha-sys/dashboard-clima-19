@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta el clima actual de diferentes ciudades.">
+    <title>Dashboard de Clima</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Dashboard de Clima</h1>
+            <p>Consulta el clima de cualquier ciudad del mundo</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+            <form id="search-form">
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Escribe el nombre de una ciudad..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="search-button">
+                    Buscar
+                </button>
+            </form>
+
+            <div class="temperature-selector">
+                <button id="celsius-button" class="unit-button active">
+                    °C
+                </button>
+
+                <button id="fahrenheit-button" class="unit-button">
+                    °F
+                </button>
+            </div>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <section id="city-results" class="city-results hidden">
+            <h2>Selecciona una ciudad</h2>
+            <div id="city-list"></div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="weather-card">
+
+                <div id="weather-content">
+                    <div class="empty-state">
+                        <span>☁️</span>
+                        <h2>Bienvenido al Dashboard</h2>
+                        <p>Busca una ciudad para consultar su clima actual.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside class="history-card">
+                <h2>Historial de búsquedas</h2>
+                <div id="history-list">
+                    <p class="empty-history">
+                        Todavía no tienes búsquedas.
+                    </p>
+                </div>
+            </aside>
+
+        </section>
+
+        <section class="additional-card">
+            <h2>Precipitación de hoy</h2>
+
+            <div class="precipitation-grid">
+
+                <div class="precipitation-item">
+                    <span>🌧️</span>
+                    <h3 id="precipitation-value">-- mm</h3>
+                    <p>Lluvia acumulada</p>
+                </div>
+
+                <div class="precipitation-item">
+                    <span>🕒</span>
+                    <h3 id="rain-hours-value">-- horas</h3>
+                    <p>Horas con lluvia</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Dashboard de Clima | Datos meteorológicos de Open-Meteo</p>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+
+</body>
+</html>
