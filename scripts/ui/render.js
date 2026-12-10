@@ -4,16 +4,23 @@ export function showMessage(message) {
 }
 
 export function renderCities(cities, onSelect) {
+    const cityResults = document.getElementById("city-results");
     const cityList = document.getElementById("city-list");
 
     cityList.innerHTML = "";
+
+    if (cities.length === 0) {
+        cityResults.classList.add("hidden");
+        return;
+    }
+
+    cityResults.classList.remove("hidden");
 
     cities.forEach(city => {
         const item = document.createElement("li");
         const button = document.createElement("button");
 
         button.textContent = `${city.name}, ${city.admin1 || ""}, ${city.country}`;
-
         button.addEventListener("click", () => onSelect(city));
 
         item.appendChild(button);
@@ -37,11 +44,8 @@ export function renderWeather(city, weather, unit) {
         <p>Viento: ${wind} km/h</p>
     `;
 
-    document.getElementById("precipitation-value").textContent =
-        `${precipitation} mm`;
-
-    document.getElementById("rain-hours-value").textContent =
-        `${rainHours} horas`;
+    document.getElementById("precipitation-value").textContent = `${precipitation} mm`;
+    document.getElementById("rain-hours-value").textContent = `${rainHours} horas`;
 }
 
 export function renderHistory(history, onSelect, onRemove) {

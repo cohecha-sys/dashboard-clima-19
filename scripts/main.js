@@ -16,7 +16,7 @@ import {
     renderCities,
     renderWeather,
     renderHistory
-} from "./ui/render.js";
+} from "./ui/render.js?v=2";
 
 const searchForm = document.getElementById("search-form");
 const cityInput = document.getElementById("city-input");
